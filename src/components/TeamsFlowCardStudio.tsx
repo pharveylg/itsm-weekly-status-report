@@ -208,11 +208,11 @@ export const TeamsFlowCardStudio: React.FC<Props> = (p) => {
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-2.5 flex-wrap">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/80 border border-line text-[11px] font-bold font-mono text-brand-deep uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-brand" /> MS Teams FlowCard
+                <Sparkles className="w-3.5 h-3.5 text-brand" /> FlowCard Studio
               </span>
               <span className={`text-xs font-mono flex items-center gap-1.5 ${locked ? 'text-crit-deep' : 'text-ink-soft'}`}>
                 <span className={`w-2 h-2 rounded-full ${locked ? 'bg-crit' : 'bg-ok dot-live'}`} />
-                {locked ? 'Closed for submission' : 'Flow Bot · window open'}
+                {locked ? 'Closed for submission' : 'Submission window open'}
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-ink font-display tracking-tight leading-tight">
@@ -247,7 +247,7 @@ export const TeamsFlowCardStudio: React.FC<Props> = (p) => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs leading-relaxed">
             {[
-              { n: 1, t: 'It arrives pre-filled', b: <>The card lands in Teams on Monday 08:00 with every open priority already listed — nothing to copy from last week. Finished last week? It's sitting in <strong className="text-ink">Section 1</strong> waiting for an Archive tick.</> },
+              { n: 1, t: 'It arrives pre-filled', b: <>The studio reopens Monday 08:00 with every open priority already listed — nothing to copy from last week. Finished last week? It's sitting in <strong className="text-ink">Section 1</strong> waiting for an Archive tick.</> },
               { n: 2, t: 'Audit by clicking, not typing', b: <>Tick <strong className="text-ok-deep">Complete</strong> and a priority jumps to Section 1. Nudge a <strong className="text-ink">RAG</strong> or an <strong className="text-ink">ETA</strong> (a date, <em>Q4</em>, <em>Mid Q3</em>, <em>TBD</em>) inline. Net-new work goes through one <strong className="text-brand-deep">Add a priority</strong> composer up top.</> },
               { n: 3, t: 'Finalize on the Report tab', b: <>When the items look right, jump to <strong className="text-ink">Executive Report</strong>, type in the KPIs, and press <strong className="text-ink">Finalize</strong> — the digest goes to Outlook and the snapshot to SharePoint in one click.</> },
             ].map(s => (
@@ -272,17 +272,17 @@ export const TeamsFlowCardStudio: React.FC<Props> = (p) => {
                 <Lock className="w-3.5 h-3.5" /> CLOSED FOR SUBMISSION · inputs locked · finalized to SharePoint · reopens Mon 08:00
               </div>
             )}
-            {/* Teams channel bar */}
+            {/* Preview of what Flow B posts to Teams after Finalize — editing happens here in the studio, not live in Teams */}
             <div className={`bg-navy px-4 py-3 flex items-center justify-between text-on-navy border-b border-navy-line flex-wrap gap-2 ${locked ? 'mt-8' : ''}`}>
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-brand flex items-center justify-center font-bold text-xs text-white shadow">T</div>
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-xs font-display text-on-navy">ITSM Operations &amp; Governance</span>
-                    <span className="bg-navy-soft text-on-navy text-[10px] px-1.5 py-0.5 rounded font-mono">Teams Channel</span>
+                    <span className="bg-navy-soft text-on-navy text-[10px] px-1.5 py-0.5 rounded font-mono">Teams card preview</span>
                   </div>
                   <span className="text-[11px] text-on-navy-soft flex items-center gap-1.5 font-mono">
-                    <span className={`w-2 h-2 rounded-full ${locked ? 'bg-crit' : 'bg-ok animate-pulse'}`} /> Power Automate Flow Bot · {locked ? 'Closed' : 'Online'}
+                    <span className={`w-2 h-2 rounded-full ${locked ? 'bg-crit' : 'bg-ok animate-pulse'}`} /> {locked ? 'Posted by Flow B · Closed' : 'Editing here · Flow B posts on Finalize'}
                   </span>
                 </div>
               </div>
